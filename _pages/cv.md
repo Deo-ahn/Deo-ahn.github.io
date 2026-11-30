@@ -5,7 +5,7 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 5
-cv_pdf: /assets/pdf/cv.pdf?v=20261130-bmvc-published
+cv_pdf: /assets/pdf/cv.pdf?v=20261130-paper-links
 cv_format: rendercv # options: rendercv, jsonresume
 description: Curriculum Vitae of Deokhyun Ahn.
 ---
