@@ -74,6 +74,8 @@
                     {{ entry.institution }}
                   {% elsif entry.institution %}
                     {{ entry.studyType }} in {{ entry.area }}
+                  {% elsif entry.title and entry.url %}
+                    <a href="{{ entry.url }}">{{ entry.title }}</a>
                   {% else %}
                     {{ entry.title | default: entry.position | default: entry.name }}
                   {% endif %}

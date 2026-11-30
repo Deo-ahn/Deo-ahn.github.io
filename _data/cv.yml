@@ -131,7 +131,8 @@ cv:
           - Jae-Ho Han
           - Ig-Jae Kim
           - Haksub Kim
-        publisher: British Machine Vision Conference (BMVC), Accepted
+        publisher: British Machine Vision Conference (BMVC), Published
+        url: https://bmvc2026.bmva.org/proceedings/papers/paper_01051/
         releaseDate: 2026
 
       - title: Learning Robust Representations for Few-Shot Action Recognition with Frame-Level Ambiguities
