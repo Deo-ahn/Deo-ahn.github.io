@@ -109,6 +109,12 @@ const sectionSearchEntries = [
     text: document.querySelector("#research-keywords")?.textContent ?? "",
   },
   {
+    id: "news",
+    title: "News",
+    detail: "Recent publications, awards, and scholarships",
+    text: document.querySelector("#news")?.textContent ?? "",
+  },
+  {
     id: "research",
     title: "Featured Research",
     detail: "Selected research highlights",
