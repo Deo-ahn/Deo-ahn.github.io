@@ -1040,6 +1040,159 @@ html[data-theme="dark"] .publication-copy .venue {
   background: var(--background);
 }
 
+.message-toggle {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 24px;
+  color: #ffffff;
+  background: #1565c0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.message-toggle:hover,
+.message-send:hover {
+  background: #0d47a1;
+}
+
+.message-toggle[hidden] {
+  display: none;
+}
+
+.message-dialog {
+  position: fixed;
+  inset: auto max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) auto;
+  width: min(360px, calc(100% - 30px));
+  max-height: calc(100dvh - 40px);
+  margin: 0;
+  padding: 24px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--background);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.22);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.message-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.message-dialog h2 {
+  margin: 0 32px 8px 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.message-close {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+}
+
+#message-intro {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.message-form label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 500;
+}
+
+.message-form label span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.message-details {
+  margin-top: 12px;
+}
+
+.message-details summary {
+  color: var(--accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.message-form input:not([type="hidden"]),
+.message-form textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--soft-border);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--background);
+  font: inherit;
+  font-size: 16px;
+}
+
+.message-form textarea {
+  display: block;
+  min-height: 100px;
+  resize: vertical;
+}
+
+.message-form .message-honeypot {
+  display: none;
+}
+
+.message-privacy {
+  margin: 13px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.message-send {
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 5px;
+  color: #ffffff;
+  background: #1565c0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.message-send:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.message-status {
+  margin: 12px 0 0;
+}
+
+.message-status:empty {
+  display: none;
+}
+
+.message-email-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.message-toggle:focus-visible,
+.message-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .footer-inner {
   display: flex;
   justify-content: space-between;

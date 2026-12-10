@@ -224,6 +224,76 @@ searchOverlay?.addEventListener("click", (event) => {
   if (event.target === searchOverlay) closeSiteSearch();
 });
 
+const messageToggle = document.querySelector(".message-toggle");
+const messageDialog = document.querySelector(".message-dialog");
+const messageForm = document.querySelector(".message-form");
+const messageText = document.querySelector("#message-text");
+const messageStatus = document.querySelector(".message-status");
+const messageSend = document.querySelector(".message-send");
+
+if (messageDialog && typeof messageDialog.showModal === "function") {
+  messageToggle.hidden = false;
+  messageToggle.addEventListener("click", () => {
+    closeSiteSearch();
+    closeMobileNavigation();
+    closeThemeMenu();
+    messageDialog.showModal();
+  });
+  messageDialog.querySelector(".message-close").addEventListener("click", () => messageDialog.close());
+  messageDialog.addEventListener("close", () => messageToggle.focus());
+}
+
+messageForm?.addEventListener("input", () => {
+  messageText.setCustomValidity("");
+  messageStatus.textContent = "";
+});
+
+messageForm?.addEventListener("invalid", (event) => event.target.closest("details")?.setAttribute("open", ""), true);
+
+messageForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (messageSend.disabled) return;
+  if (!messageText.value.trim()) {
+    messageText.setCustomValidity("Please write a message.");
+    messageText.reportValidity();
+    return;
+  }
+
+  const fields = new FormData(messageForm);
+  if (fields.get("_honey")) return;
+  fields.set("message", messageText.value.trim());
+  if (!String(fields.get("email") ?? "").trim()) fields.delete("email");
+  const inputs = [...messageForm.querySelectorAll("input, textarea")];
+  inputs.forEach((input) => (input.disabled = true));
+  messageSend.disabled = true;
+  messageSend.textContent = "Sending…";
+  messageForm.setAttribute("aria-busy", "true");
+  messageStatus.textContent = "";
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(messageForm.action, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: fields,
+      signal: controller.signal,
+    });
+    const result = await response.json();
+    if (!response.ok || !(result.success === true || result.success === "true")) throw new Error("Submission was not accepted");
+    messageForm.reset();
+    messageStatus.textContent = "Thank you! Your note has been sent.";
+  } catch {
+    messageStatus.textContent = "I couldn't confirm delivery. Your note is still here; please try again or use email below.";
+  } finally {
+    window.clearTimeout(timeout);
+    inputs.forEach((input) => (input.disabled = false));
+    messageSend.disabled = false;
+    messageSend.textContent = "Send note";
+    messageForm.removeAttribute("aria-busy");
+  }
+});
+
 const themeToggle = document.querySelector(".theme-toggle");
 const themeMenu = document.querySelector(".theme-menu");
 const themeButtons = [...document.querySelectorAll("[data-theme-value]")];

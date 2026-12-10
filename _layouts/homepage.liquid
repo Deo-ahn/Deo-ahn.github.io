@@ -197,6 +197,53 @@ layout: null
       {{ content }}
     </main>
 
+    {% if site.data.contact_form.enabled and site.data.contact_form.endpoint != '' %}
+      <button class="message-toggle" type="button" aria-haspopup="dialog" aria-controls="message-dialog" hidden>
+        <svg aria-hidden="true">
+          <use href="#icon-mail"></use>
+        </svg>
+        Leave a note
+      </button>
+      <dialog id="message-dialog" class="message-dialog" aria-labelledby="message-title" aria-describedby="message-intro">
+        <button class="message-close icon-button" type="button" aria-label="Close message form">
+          <svg aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
+        <h2 id="message-title">Leave a note</h2>
+        <p id="message-intro">Your note is emailed to me and never shown on this site.</p>
+        <form class="message-form" action="{{ site.data.contact_form.endpoint | escape }}" method="post">
+          <label for="message-text">Message</label>
+          <textarea
+            id="message-text"
+            name="message"
+            rows="4"
+            maxlength="2000"
+            placeholder="A question, an idea, or a quick hello…"
+            required
+            autofocus
+          ></textarea>
+          <details class="message-details">
+            <summary>Add name or reply email <span>(optional)</span></summary>
+            <label for="message-name">Name <span>(optional)</span></label>
+            <input id="message-name" name="name" type="text" maxlength="100" autocomplete="name">
+            <label for="message-email">Email <span>(optional, for a reply)</span></label>
+            <input id="message-email" name="email" type="email" maxlength="254" autocomplete="email">
+          </details>
+          <input type="text" name="_honey" class="message-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New note from Deokhyun Ahn's homepage">
+          <input type="hidden" name="_template" value="table">
+          <p class="message-privacy">
+            Delivered via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">FormSubmit</a>, which retains submissions for up
+            to 30 days.
+          </p>
+          <button class="message-send" type="submit">Send note</button>
+          <p class="message-status" role="status" aria-live="polite"></p>
+        </form>
+        <a class="message-email-link" href="mailto:{{ site.data.contact_form.recipient | escape }}">Prefer email?</a>
+      </dialog>
+    {% endif %}
+
     <footer class="site-footer">
       <div class="page-shell footer-inner">
         <p>© {{ site.time | date: '%Y' }} Deokhyun Ahn</p>
