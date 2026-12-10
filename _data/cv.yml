@@ -206,6 +206,17 @@ cv:
         publisher: J. Korean Inst. Comm. and Info. Sci., 41(8), 986–994
         releaseDate: 2016
 
+    Academic Service:
+      - title: IEEE Transactions on Instrumentation and Measurement (TIM)
+        years: "2024–2026"
+        summary: Journal Reviewer
+        url: https://ieee-ims.org/publication/ieee-tim
+
+      - title: ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)
+        years: "2026"
+        summary: Journal Reviewer
+        url: https://dl.acm.org/journal/tomm
+
     Teaching:
       - company: Kwangwoon University
         position: Teaching Assistant, Senior Capstone Project

@@ -129,6 +129,12 @@ const sectionSearchEntries = [
     title: "Experience",
     detail: "Research story and education",
   },
+  {
+    id: "service",
+    title: "Academic Service",
+    detail: "Journal reviewing for IEEE TIM and ACM TOMM",
+    text: document.querySelector("#service")?.textContent ?? "",
+  },
   { id: "contact", title: "Contact", detail: "Email and profile links" },
 ];
 const publicationSearchEntries = publications.map((publication) => ({

@@ -82,6 +82,8 @@
                 </h3>
                 {% if entry.start_date %}
                   <p class="cv-date">{{ entry.start_date }} – {{ entry.end_date }}</p>
+                {% elsif entry.years %}
+                  <p class="cv-date">{{ entry.years }}</p>
                 {% elsif entry.date %}
                   <p class="cv-date">{{ entry.date | date: '%B %Y' }}</p>
                 {% elsif entry.releaseDate %}

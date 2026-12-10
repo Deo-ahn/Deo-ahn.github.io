@@ -61,7 +61,7 @@ layout: homepage
           </svg>
         </a>
         <a
-          href="{{ '/assets/pdf/cv.pdf?v=20261207-scholarship' | relative_url }}"
+          href="{{ '/assets/pdf/cv.pdf?v=20261210-service' | relative_url }}"
           aria-label="Curriculum vitae"
           title="CV"
         >
@@ -126,22 +126,26 @@ layout: homepage
       <header class="section-title">
         <h2 id="news-title">News</h2>
       </header>
-      <div>
-        <ul class="news-list">
-          {% for item in latest_news limit: 5 %}
-            <li class="news-item">
-              <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
-              <div class="news-copy">
-                {% if item.inline %}
-                  {{ item.content }}
-                {% else %}
-                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-                {% endif %}
-              </div>
-            </li>
-          {% endfor %}
-        </ul>
-        {% if latest_news.size > 5 %}
+      <div class="news-panel">
+        <div class="news-box" tabindex="0" role="region" aria-label="Latest news, newest first. Scroll for more.">
+          <ul class="news-list">
+            {% for item in latest_news limit: 10 %}
+              <li class="news-item">
+                <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
+                <div class="news-copy">
+                  {% if item.summary %}
+                    {{ item.summary | markdownify }}
+                  {% elsif item.inline %}
+                    {{ item.content }}
+                  {% else %}
+                    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% if latest_news.size > 10 %}
           <a class="news-archive" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
         {% endif %}
       </div>
@@ -601,9 +605,27 @@ layout: homepage
   <div class="page-shell split-section">
     <header class="section-title"><h2>Awards</h2></header>
     <div class="award-list">
+      <p><span>2026</span> Science and Technology Talent Development Scholarship · KIST Future Foundation &amp; KT&amp;G Scholarship Foundation</p>
       <p><span>2025</span> AIR Outstanding Research Award · Korea Institute of Science and Technology (KIST), AI Robotics Institute</p>
       <p><span>2025</span> Excellent Paper Award · Korea University Graduate School</p>
       <p><span>2024</span> Outstanding Oral Presentation Award · KIST Academia and Research Convergence Conference</p>
+    </div>
+  </div>
+</section>
+
+<section id="service" class="home-section service-section" aria-labelledby="service-title">
+  <div class="page-shell split-section">
+    <header class="section-title"><h2 id="service-title">Academic Service</h2></header>
+    <div class="service-list">
+      <h3>Journal Reviewer</h3>
+      <ul>
+        {% for entry in site.data.cv.cv.sections['Academic Service'] %}
+          <li>
+            <span class="service-years">{{ entry.years }}</span>
+            <a href="{{ entry.url }}">{{ entry.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </section>
