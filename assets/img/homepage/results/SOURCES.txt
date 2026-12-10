@@ -1,8 +1,8 @@
 Publication media sources
 
-buster-demo.jpg
-  Original project poster: https://deo-ahn.github.io/buster/assets/posters/arson.jpg
-  Video: https://deo-ahn.github.io/buster/assets/videos/arson.mp4
+buster-robbery-demo.jpg
+  Frame at 60 seconds from the project's robbery demonstration.
+  Video: https://deo-ahn.github.io/buster/assets/videos/robbery.mp4
 
 look-closer-demo.jpg
   Frame at 30 seconds from the project's basketball demonstration.
