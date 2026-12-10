@@ -86,6 +86,7 @@ function updatePublications() {
     const matchesTopic = activePublicationTopic === "all" || publication.dataset.topic === activePublicationTopic;
     const matchesQuery = !query || publication.textContent.toLocaleLowerCase().includes(query);
     publication.hidden = !(matchesTopic && matchesQuery);
+    if (publication.hidden) publication.querySelectorAll("video").forEach((video) => video.pause());
     visibleCount += publication.hidden ? 0 : 1;
   });
 
@@ -129,11 +130,6 @@ const sectionSearchEntries = [
     title: "News",
     detail: "Recent publications, awards, and scholarships",
     text: document.querySelector("#news")?.textContent ?? "",
-  },
-  {
-    id: "research",
-    title: "Featured Research",
-    detail: "Selected research highlights",
   },
   {
     id: "publications",

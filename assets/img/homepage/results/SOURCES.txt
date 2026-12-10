@@ -1,0 +1,38 @@
+Publication media sources
+
+buster-demo.jpg
+  Original project poster: https://deo-ahn.github.io/buster/assets/posters/arson.jpg
+  Video: https://deo-ahn.github.io/buster/assets/videos/arson.mp4
+
+look-closer-demo.jpg
+  Frame at 30 seconds from the project's basketball demonstration.
+  Video: https://skill-lens.net/assets/videos/demo1.mp4
+
+learning-robust-heatmaps.png
+  Learning Robust Representations for Few-Shot Action Recognition with Frame-Level Ambiguities.
+  https://ieeexplore.ieee.org/document/11769882/
+  Figure 9, PDF page 10: frame-class attention heatmaps, both methods retained.
+  Rendered from the published PDF at 3x scale, rectangle (35, 426, 274, 552) pt.
+
+where-what-comparison.png
+  Where and What: Contextual Dynamics-Aware Anomaly Detection in Surveillance Videos.
+  https://ieeexplore.ieee.org/document/11217333
+  Figure 6, PDF page 8: top row, panels (a)-(d), with all three method rows retained.
+  Rendered from the published PDF at 3x scale, rectangle (61, 61, 548, 262) pt.
+
+aod-tracking-results.jpg
+  A Foundational Research Framework for Real-World Abandoned Object Detection.
+  https://doi.org/10.1016/j.eswa.2025.130658
+  Figure 13, copied without modification from the publisher's figure asset:
+  https://ars.els-cdn.com/content/image/1-s2.0-S0957417425042733-gr13_lrg.jpg
+
+passive-tracking-results.png
+  A Passive Tracking System Based on Geometric Constraints in Adaptive Wireless Sensor Networks.
+  https://doi.org/10.3390/s18103276
+  Figure 9, PDF page 13: trajectories at three network densities, all panels retained.
+  Rendered from the published PDF at 3x scale, rectangle (83, 89, 510, 424) pt.
+
+../indoor-map.png (existing asset)
+  2D Indoor Map Building Scheme Using Ultrasonic Module.
+  https://doi.org/10.7840/KICS.2016.41.8.986
+  Figure 7: corridor reconstruction and ground-truth floor plan.

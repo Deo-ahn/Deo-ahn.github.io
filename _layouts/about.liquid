@@ -154,74 +154,11 @@ layout: homepage
   </section>
 {% endif %}
 
-<section id="research" class="home-section alternate-section">
-  <div class="page-shell split-section">
-    <header class="section-title">
-      <h2>Featured</h2>
-      <p>Research Highlights</p>
-    </header>
-
-    <div class="featured-list">
-      <article class="featured-item">
-        <div class="figure-frame">
-          <img
-            src="{{ '/assets/img/homepage/buster.png' | relative_url }}"
-            alt="BUSTER Figure 1 showing adaptive sampling across a surveillance video"
-          >
-        </div>
-        <div class="featured-copy">
-          <h3>BUSTER</h3>
-          <p>Adaptive video sampling for efficient, VLM-guided unsupervised anomaly detection.</p>
-          <div class="venue-line">BMVC 2026 · Published</div>
-          <div class="action-links">
-            <a href="https://bmvc2026.bmva.org/proceedings/papers/paper_01051/">Official paper <span aria-hidden="true">↗</span></a>
-            <a href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01051.pdf">PDF <span aria-hidden="true">↗</span></a>
-            <a href="https://deo-ahn.github.io/buster/">Website <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="featured-item">
-        <div class="figure-frame">
-          <img
-            src="{{ '/assets/img/homepage/look-closer.png' | relative_url }}"
-            alt="Look Closer Figure 1 showing atomic-action proficiency prototypes"
-          >
-        </div>
-        <div class="featured-copy">
-          <h3>Look Closer</h3>
-          <p>Dense visual dynamics guided by actions for detailed proficiency estimation.</p>
-          <div class="action-links">
-            <a href="https://skill-lens.net/">Website <span aria-hidden="true">↗</span></a>
-            <a href="https://skill-lens.net/assets/SkillLens.pdf">Paper <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="featured-item">
-        <div class="figure-frame">
-          <img
-            src="{{ '/assets/img/homepage/where-what.png' | relative_url }}"
-            alt="Where and What Figure 9 showing low light and crowded surveillance scenarios"
-          >
-        </div>
-        <div class="featured-copy">
-          <h3>Where and What</h3>
-          <p>Anomaly detection that uses context across challenging surveillance scenarios.</p>
-          <div class="action-links">
-            <a href="https://ieeexplore.ieee.org/document/11217333">Paper <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section
   id="publications"
   class="home-section alternate-section publications-section"
 >
-  <div class="page-shell split-section">
+  <div class="page-shell">
     <header class="section-title">
       <h2>Publications</h2>
       <p>
@@ -265,12 +202,24 @@ layout: homepage
 
       <div class="publication-list">
         <article id="pub-buster" class="publication" data-topic="video">
-          <div class="publication-image">
-            <img
-              src="{{ '/assets/img/homepage/buster.png' | relative_url }}"
-              alt="Figure 1 from BUSTER"
+          <figure class="publication-media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              width="1920"
+              height="1080"
+              poster="{{ '/assets/img/homepage/results/buster-demo.jpg' | relative_url }}"
+              aria-label="BUSTER anomaly detection demo"
+              aria-describedby="buster-demo-caption"
             >
-          </div>
+              <source src="https://deo-ahn.github.io/buster/assets/videos/arson.mp4" type="video/mp4">
+              <a href="https://deo-ahn.github.io/buster/assets/videos/arson.mp4">Watch the video demo</a>.
+            </video>
+            <figcaption id="buster-demo-caption">Video demo: anomaly scores and sampled evidence in an arson sequence.</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>BUSTER: Adaptive Sampling for VLM-Guided Unsupervised Video Anomaly Detection</h3>
             <p class="venue">BMVC 2026 · Published</p>
@@ -299,12 +248,24 @@ layout: homepage
           class="publication"
           data-topic="video"
         >
-          <div class="publication-image">
-            <img
-              src="{{ '/assets/img/homepage/learning-robust.png' | relative_url }}"
-              alt="Figure 1 from Learning Robust Representations"
+          <figure class="publication-media">
+            <a
+              href="{{ '/assets/img/homepage/results/learning-robust-heatmaps.png' | relative_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size result for Learning Robust"
             >
-          </div>
+              <img
+                src="{{ '/assets/img/homepage/results/learning-robust-heatmaps.png' | relative_url }}"
+                alt="Frame-class attention for kick ball, with CLIP-FSAR above Uni-FSAR"
+                width="717"
+                height="378"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption>Frame-class attention for “kick ball”: CLIP-FSAR (top) and Uni-FSAR (bottom).</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>Learning Robust Representations for Few-Shot Action Recognition with Frame-Level Ambiguities</h3>
             <p class="venue">IEEE Access · Published · 2026</p>
@@ -331,12 +292,24 @@ layout: homepage
           class="publication"
           data-topic="video"
         >
-          <div class="publication-image media-contain">
-            <img
-              src="{{ '/assets/img/homepage/look-closer.png' | relative_url }}"
-              alt="Figure 1 from Look Closer"
+          <figure class="publication-media">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              width="1200"
+              height="600"
+              poster="{{ '/assets/img/homepage/results/look-closer-demo.jpg' | relative_url }}"
+              aria-label="Look Closer proficiency estimation demo"
+              aria-describedby="look-closer-demo-caption"
             >
-          </div>
+              <source src="https://skill-lens.net/assets/videos/demo1.mp4" type="video/mp4">
+              <a href="https://skill-lens.net/assets/videos/demo1.mp4">Watch the video demo</a>.
+            </video>
+            <figcaption id="look-closer-demo-caption">Basketball demo: ego/exo video with action-wise proficiency dynamics.</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>Look Closer: Action-Guided Dense Visual Dynamics for Proficiency Estimation</h3>
             <p class="venue">CVPR Workshop 2026 · Accepted</p>
@@ -365,12 +338,24 @@ layout: homepage
           class="publication"
           data-topic="video"
         >
-          <div class="publication-image media-contain">
-            <img
-              src="{{ '/assets/img/homepage/where-what.png' | relative_url }}"
-              alt="Figure 9 from Where and What showing low light and crowded scenarios"
+          <figure class="publication-media">
+            <a
+              href="{{ '/assets/img/homepage/results/where-what-comparison.png' | relative_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size result for Where and What"
             >
-          </div>
+              <img
+                src="{{ '/assets/img/homepage/results/where-what-comparison.png' | relative_url }}"
+                alt="Anomaly-score curves from TSRN, MIL, and VadCLIP on four UCF-Crime videos"
+                width="1461"
+                height="603"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption>Anomaly-score comparisons with MIL and VadCLIP on four UCF-Crime sequences.</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>Where and What: Contextual Dynamics-Aware Anomaly Detection in Surveillance Videos</h3>
             <p class="venue">IEEE Transactions on Image Processing · 2025</p>
@@ -393,12 +378,24 @@ layout: homepage
         </article>
 
         <article id="pub-aod" class="publication" data-topic="video">
-          <div class="publication-image media-contain">
-            <img
-              src="{{ '/assets/img/homepage/aod-framework.jpg' | relative_url }}"
-              alt="Figure 1 from the AOD framework paper"
+          <figure class="publication-media">
+            <a
+              href="{{ '/assets/img/homepage/results/aod-tracking-results.jpg' | relative_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size result for AOD"
             >
-          </div>
+              <img
+                src="{{ '/assets/img/homepage/results/aod-tracking-results.jpg' | relative_url }}"
+                alt="Two sequences comparing preserved object identities on the left with ID switches on the right"
+                width="2500"
+                height="886"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption>Object identities across occlusions: preserved IDs (left) versus ID switches (right).</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>A Foundational Research Framework for Real-World Abandoned Object Detection</h3>
             <p class="venue">Expert Systems with Applications · 2025</p>
@@ -425,12 +422,24 @@ layout: homepage
           class="publication"
           data-topic="sensing"
         >
-          <div class="publication-image">
-            <img
-              src="{{ '/assets/img/homepage/passive-tracking.png' | relative_url }}"
-              alt="Figure 1 from the passive tracking paper"
+          <figure class="publication-media">
+            <a
+              href="{{ '/assets/img/homepage/results/passive-tracking-results.png' | relative_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size result for Passive Tracking"
             >
-          </div>
+              <img
+                src="{{ '/assets/img/homepage/results/passive-tracking-results.png' | relative_url }}"
+                alt="Estimated trajectories and ground-truth paths for three wireless-network densities"
+                width="1281"
+                height="1005"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption>Estimated trajectories and ground truth at three wireless-network densities.</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>A Passive Tracking System Based on Geometric Constraints in Adaptive Wireless Sensor Networks</h3>
             <p class="venue">Sensors 18(10), 3276 · 2018</p>
@@ -458,12 +467,24 @@ layout: homepage
           class="publication"
           data-topic="sensing"
         >
-          <div class="publication-image">
-            <img
-              src="{{ '/assets/img/homepage/indoor-map.png' | relative_url }}"
-              alt="Qualitative result from the indoor mapping paper"
+          <figure class="publication-media">
+            <a
+              href="{{ '/assets/img/homepage/indoor-map.png' | relative_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size result for Indoor Map"
             >
-          </div>
+              <img
+                src="{{ '/assets/img/homepage/indoor-map.png' | relative_url }}"
+                alt="An indoor corridor and ultrasonic reconstructions compared with its measured floor plan"
+                width="1600"
+                height="1222"
+                loading="lazy"
+                decoding="async"
+              >
+            </a>
+            <figcaption>Ultrasonic reconstruction of an indoor corridor compared with the measured floor plan.</figcaption>
+          </figure>
           <div class="publication-copy">
             <h3>2D Indoor Map Building Scheme Using Ultrasonic Module</h3>
             <p class="venue">Journal of KICS 41(8) · 2016</p>
