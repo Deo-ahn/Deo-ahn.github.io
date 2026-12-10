@@ -15,6 +15,17 @@ menuButton?.addEventListener("click", () => {
 
 navigationLinks.forEach((link) => link.addEventListener("click", closeMobileNavigation));
 
+function updateNewsAges(now = new Date()) {
+  const cutoff = now.getTime() - 30 * 24 * 60 * 60 * 1000;
+  document.querySelectorAll(".news-item").forEach((item) => {
+    const publishedAt = Date.parse(item.querySelector("time")?.dateTime ?? "");
+    item.classList.toggle("is-old", Number.isFinite(publishedAt) && publishedAt <= cutoff);
+  });
+}
+
+updateNewsAges();
+window.addEventListener("pageshow", () => updateNewsAges());
+
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const publications = [...document.querySelectorAll(".publication")];
 const publicationSearch = document.querySelector("#publication-search-input");

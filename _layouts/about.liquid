@@ -131,7 +131,7 @@ layout: homepage
           <ul class="news-list">
             {% for item in latest_news limit: 10 %}
               <li class="news-item">
-                <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
+                <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
                 <div class="news-copy">
                   {% if item.summary %}
                     {{ item.summary | markdownify }}

@@ -629,6 +629,11 @@ svg.icon-fill {
   white-space: nowrap;
 }
 
+.news-item.is-old .news-copy p,
+.news-item.is-old .news-copy > a {
+  text-decoration: line-through;
+}
+
 .news-archive {
   display: inline-block;
   margin-top: 16px;
