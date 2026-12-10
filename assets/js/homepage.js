@@ -16,10 +16,15 @@ menuButton?.addEventListener("click", () => {
 navigationLinks.forEach((link) => link.addEventListener("click", closeMobileNavigation));
 
 function updateNewsAges(now = new Date()) {
-  const cutoff = now.getTime() - 30 * 24 * 60 * 60 * 1000;
+  const nowTime = now.getTime();
+  const cutoff = nowTime - 30 * 24 * 60 * 60 * 1000;
   document.querySelectorAll(".news-item").forEach((item) => {
     const publishedAt = Date.parse(item.querySelector("time")?.dateTime ?? "");
+    const isRecent = publishedAt > cutoff && publishedAt <= nowTime;
+    item.classList.toggle("is-recent", isRecent);
     item.classList.toggle("is-old", Number.isFinite(publishedAt) && publishedAt <= cutoff);
+    const badge = item.querySelector(".news-new-badge");
+    if (badge) badge.hidden = !isRecent;
   });
 }
 

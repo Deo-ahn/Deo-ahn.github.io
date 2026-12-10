@@ -133,6 +133,7 @@ layout: homepage
               <li class="news-item">
                 <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
                 <div class="news-copy">
+                  <span class="news-new-badge" hidden>NEW</span>
                   {% if item.summary %}
                     {{ item.summary | markdownify }}
                   {% elsif item.inline %}

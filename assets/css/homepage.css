@@ -624,14 +624,36 @@ svg.icon-fill {
   white-space: nowrap;
 }
 
+.news-item.is-recent time {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.news-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .news-copy p {
   margin: 0;
   white-space: nowrap;
 }
 
-.news-item.is-old .news-copy p,
-.news-item.is-old .news-copy > a {
-  text-decoration: line-through;
+.news-new-badge {
+  flex: none;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.news-item.is-old .news-copy strong {
+  font-weight: inherit;
 }
 
 .news-archive {
