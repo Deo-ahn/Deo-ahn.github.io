@@ -1,6 +1,6 @@
 /*******************************************************************************
- * Theme — White & Indigo
- * White surfaces and a restrained indigo accent.
+ * Theme — White & Forest Green
+ * White surfaces and a restrained forest green accent.
  * Newsreader serif body + JetBrains Mono for labels/meta.
  * Local override of al_folio_core/_sass/_themes.scss
  ******************************************************************************/
@@ -9,14 +9,14 @@
 
 /* Shared light palette for archive and project pages. */
 $ed-bg: #ffffff;
-$ed-bg2: #f8f9fc;
+$ed-bg2: #f7faf8;
 $ed-fg: #24272e;
 $ed-fg-soft: #434854;
 $ed-fg-muted: #656b78;
-$ed-border: #e5e7ef;
-$ed-rule: #dfe2ed;
-$ed-accent: #4347c9;
-$ed-accent-hi: #3235a4;
+$ed-border: #e3eae5;
+$ed-rule: #dce5df;
+$ed-accent: #1b5e3b;
+$ed-accent-hi: #12452b;
 
 :root {
   color-scheme: only light;
@@ -353,7 +353,7 @@ tt,
     height: 0.45rem;
     border-radius: 50%;
     background: var(--global-theme-color);
-    --ed-now-rgb: 67, 71, 201; // matches $ed-accent (#4347c9)
+    --ed-now-rgb: 27, 94, 59; // matches $ed-accent (#1b5e3b)
     animation: ed-now-pulse 2s infinite;
   }
 

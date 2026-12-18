@@ -79,11 +79,11 @@
   --text: #24272e;
   --heading: #17191f;
   --muted: #656b78;
-  --accent: #4347c9;
-  --accent-hover: #3235a4;
-  --accent-soft: #eeeffa;
-  --line: #e5e7ef;
-  --soft-border: #dfe2ed;
+  --accent: #1b5e3b;
+  --accent-hover: #12452b;
+  --accent-soft: #edf5ef;
+  --line: #e3eae5;
+  --soft-border: #dce5df;
   --shadow: 0 6px 20px rgba(23, 25, 31, 0.04);
   --card-shadow: 0 2px 8px rgba(23, 25, 31, 0.03);
   --shell: 1260px;
@@ -91,7 +91,7 @@
 
 ::selection {
   color: var(--heading);
-  background: #dfe1ff;
+  background: #d9eadf;
 }
 
 * {
@@ -550,7 +550,7 @@ svg.icon-fill {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #b4b7e7 var(--background);
+  scrollbar-color: #abc5b5 var(--background);
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--background);
