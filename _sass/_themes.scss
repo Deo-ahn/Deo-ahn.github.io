@@ -15,8 +15,8 @@ $ed-fg-soft: #434854;
 $ed-fg-muted: #656b78;
 $ed-border: #e3eae5;
 $ed-rule: #dce5df;
-$ed-accent: #1b5e3b;
-$ed-accent-hi: #12452b;
+$ed-accent: #006633;
+$ed-accent-hi: #0b3d22;
 
 :root {
   color-scheme: only light;
@@ -113,6 +113,12 @@ h6 {
 
 h1 {
   letter-spacing: -0.025em;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ed-accent);
 }
 
 code,
@@ -353,7 +359,7 @@ tt,
     height: 0.45rem;
     border-radius: 50%;
     background: var(--global-theme-color);
-    --ed-now-rgb: 27, 94, 59; // matches $ed-accent (#1b5e3b)
+    --ed-now-rgb: 0, 102, 51; // matches $ed-accent (#006633)
     animation: ed-now-pulse 2s infinite;
   }
 

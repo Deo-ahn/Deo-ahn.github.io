@@ -1,8 +1,8 @@
 /* CV structure only: typography, colors and navigation come from homepage.css. */
 .cv-heading h1 {
   margin: 0 0 24px;
-  padding-left: 14px;
-  border-left: 3px solid var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
   font-size: 31px;
   font-weight: 300;
   line-height: 1.2;
@@ -146,7 +146,7 @@
     --text: #313131;
     --heading: #313131;
     --muted: #555555;
-    --accent: #1b5e3b;
+    --accent: #006633;
     --line: #e3e6e8;
   }
 
