@@ -144,7 +144,7 @@ const sectionSearchEntries = [
   {
     id: "service",
     title: "Academic Service",
-    detail: "Journal reviewing for IEEE TIM and ACM TOMM",
+    detail: "Journal reviewing for IEEE TIM, IEEE TIP, and ACM TOMM",
     text: document.querySelector("#service")?.textContent ?? "",
   },
   { id: "contact", title: "Contact", detail: "Email and profile links" },
