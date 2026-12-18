@@ -236,7 +236,6 @@ if (messageDialog && typeof messageDialog.showModal === "function") {
   messageToggle.addEventListener("click", () => {
     closeSiteSearch();
     closeMobileNavigation();
-    closeThemeMenu();
     messageDialog.showModal();
   });
   messageDialog.querySelector(".message-close").addEventListener("click", () => messageDialog.close());
@@ -294,78 +293,9 @@ messageForm?.addEventListener("submit", async (event) => {
   }
 });
 
-const themeToggle = document.querySelector(".theme-toggle");
-const themeMenu = document.querySelector(".theme-menu");
-const themeButtons = [...document.querySelectorAll("[data-theme-value]")];
-const themeIconUse = themeToggle?.querySelector("use");
-const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
-const themeStorageKey = "deokhyun-home-theme";
-const validThemes = new Set(["light", "dark", "auto"]);
-let themeChoice = "auto";
-
-try {
-  const storedTheme = window.localStorage.getItem(themeStorageKey);
-  if (storedTheme && validThemes.has(storedTheme)) themeChoice = storedTheme;
-} catch {
-  themeChoice = "auto";
-}
-
-function applyTheme(choice, persist = false) {
-  themeChoice = validThemes.has(choice) ? choice : "auto";
-  const effectiveTheme = themeChoice === "auto" ? (colorScheme.matches ? "dark" : "light") : themeChoice;
-  document.documentElement.dataset.theme = effectiveTheme;
-  document.documentElement.dataset.themeChoice = themeChoice;
-  themeButtons.forEach((button) => button.classList.toggle("is-selected", button.dataset.themeValue === themeChoice));
-
-  if (themeIconUse) {
-    const icon = themeChoice === "light" ? "#icon-sun" : themeChoice === "dark" ? "#icon-moon" : "#icon-monitor";
-    themeIconUse.setAttribute("href", icon);
-  }
-
-  if (persist) {
-    try {
-      window.localStorage.setItem(themeStorageKey, themeChoice);
-    } catch {
-      // The theme still works when storage is unavailable.
-    }
-  }
-}
-
-function closeThemeMenu() {
-  if (!themeMenu) return;
-  themeMenu.hidden = true;
-  themeToggle?.setAttribute("aria-expanded", "false");
-}
-
-applyTheme(themeChoice);
-
-themeToggle?.addEventListener("click", () => {
-  if (!themeMenu) return;
-  const willOpen = themeMenu.hidden;
-  themeMenu.hidden = !willOpen;
-  themeToggle.setAttribute("aria-expanded", String(willOpen));
-});
-
-themeButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    applyTheme(button.dataset.themeValue ?? "auto", true);
-    closeThemeMenu();
-    themeToggle?.focus();
-  });
-});
-
-colorScheme.addEventListener("change", () => {
-  if (themeChoice === "auto") applyTheme("auto");
-});
-
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".theme-picker")) closeThemeMenu();
-});
-
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   closeSiteSearch();
-  closeThemeMenu();
   closeMobileNavigation();
 });
 
